@@ -1,0 +1,41 @@
+:root{--bg:#FAF7F0;--fg:#1F2933;--mut:#52606D;--acc:#2F6F5E;--acc-fg:#fff;--card:#fff;--line:#E4DFD2;--warn:#FFF3CD;--warn-fg:#664d03;--err:#A62B2B}
+@media (prefers-color-scheme:dark){:root{--bg:#15191C;--fg:#EEF1F3;--mut:#AAB4BC;--acc:#5FB89F;--acc-fg:#10201B;--card:#1D2327;--line:#2C353B;--warn:#3A3216;--warn-fg:#F3E3A3;--err:#FF8A8A}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+a{color:var(--acc)}
+header.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:10}
+header.top .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:-.01em;text-decoration:none;color:var(--fg)}.logo b{color:var(--acc)}
+nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav a{text-decoration:none;color:var(--fg);font-weight:600}nav a[aria-current="page"]{color:var(--acc)}
+.lang button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:5px 11px;cursor:pointer;font:inherit}
+.lang button[aria-pressed="true"]{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.2;margin:40px 0 12px;letter-spacing:-.02em}
+h2{font-size:1.5rem;margin:0 0 12px}h3{margin:0 0 6px;font-size:1.05rem}
+.lead{font-size:1.15rem;color:var(--mut);max-width:62ch}
+section{padding:40px 0;border-top:1px solid var(--line)}section.first{border-top:0}
+.btn{display:inline-block;background:var(--acc);color:var(--acc-fg);padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:1rem}
+.btn.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.notice{background:var(--warn);color:var(--warn-fg);padding:12px 14px;border-radius:6px;font-size:.95rem;margin:12px 0}
+ul.tick{padding-left:0;list-style:none}ul.tick li{padding-left:1.6em;position:relative;margin:6px 0}ul.tick li:before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+ul.cross li:before{content:"–";color:var(--mut)}
+.steps{counter-reset:s;display:grid;gap:12px}.steps .card{display:flex;gap:14px;align-items:flex-start}.steps .card:before{counter-increment:s;content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--acc-fg);font-weight:800;display:flex;align-items:center;justify-content:center}
+form{display:grid;gap:14px;max-width:560px}label{font-weight:600;display:block;margin-bottom:4px}
+input[type=email],input[type=text],select{width:100%;padding:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+.req:after{content:" *";color:var(--err)}
+.chk{font-weight:400;display:flex;gap:8px;align-items:flex-start;font-size:.93rem;color:var(--mut)}.chk input{margin-top:5px;flex:none}
+.hp{position:absolute;left:-9999px}.err{color:var(--err);font-size:.9rem;min-height:1.2em;margin-top:3px}
+#msg{min-height:1.4em;font-weight:700}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700}
+article{padding:26px 0;border-top:1px solid var(--line)}article h2{font-size:1.3rem}article ol{padding-left:1.3em}article li{margin:5px 0}
+.tag{display:inline-block;background:var(--acc);color:var(--acc-fg);font-size:.78rem;font-weight:800;padding:2px 10px;border-radius:20px;margin-bottom:6px}
+footer{padding:28px 0 48px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line)}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[data-lang="vi"] .en{display:none !important}[data-lang="en"] .vi{display:none !important}
+html[data-mode="prelaunch"] [data-show]:not([data-show~="prelaunch"]){display:none !important}
+html[data-mode="beta"] [data-show]:not([data-show~="beta"]){display:none !important}
+html[data-mode="live"] [data-show]:not([data-show~="live"]){display:none !important}
+
+.logo{display:flex;flex-direction:column;line-height:1.1}.logo .tg{font-size:.72rem;font-weight:600;color:var(--mut);letter-spacing:0;margin-top:2px}
